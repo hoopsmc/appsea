@@ -510,7 +510,7 @@ export const manualOwnerImportSourcePolicy = freezePolicy(
     reviewedAt: '2026-08-05T00:00:00.000Z',
     policyOwner: 'AppSea internal source-policy review queue',
     policyDocumentRef:
-      'https://github.com/klimPaskov/appsea/blob/main/docs/product/manual-import-source-policy.md',
+      'https://github.com/hoops-mccann-dev/appsea/blob/main/docs/product/manual-import-source-policy.md',
     expiresAt: '2026-11-05T00:00:00.000Z',
     authorIdentity: {
       mode: 'workspace-opaque',

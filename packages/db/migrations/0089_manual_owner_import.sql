@@ -270,7 +270,7 @@ BEGIN
         'URL fields are retained only as validated HTTP(S) locators and are never fetched by AppSea.',
         'Deleting a batch clears staged records and propagates tombstones through downstream evidence.'
       ],
-      'https://github.com/klimPaskov/appsea/blob/main/docs/product/manual-import-source-policy.md',
+      'https://github.com/hoops-mccann-dev/appsea/blob/main/docs/product/manual-import-source-policy.md',
       '2026-11-03T00:00:00Z',
       '{
         "sourceId": "manual-owner-import",
@@ -294,7 +294,7 @@ BEGIN
         ],
         "reviewedAt": "2026-08-03T00:00:00.000Z",
         "policyOwner": "AppSea internal source-policy review queue",
-        "policyDocumentRef": "https://github.com/klimPaskov/appsea/blob/main/docs/product/manual-import-source-policy.md",
+        "policyDocumentRef": "https://github.com/hoops-mccann-dev/appsea/blob/main/docs/product/manual-import-source-policy.md",
         "expiresAt": "2026-11-03T00:00:00.000Z",
         "quota": {"requestsPerMinute": 60, "maxRecordsPerRequest": 5000, "maxRecordsPerRun": 5000, "costPerRequestMicros": 0},
         "deletion": {"sourceRecordIdField": "source_record_id", "supportsTombstones": true, "deletionPollIntervalHours": 0, "retentionAction": "redact"}
@@ -332,7 +332,7 @@ BEGIN
       'manual-owner-import-review-v1', 'manual-owner-import', 'manual-owner-import-v1',
       'approved', 'AppSea internal source-policy review queue',
       'internal-independent-operator', 'independent_operator', true,
-      'https://github.com/klimPaskov/appsea/blob/main/docs/product/manual-import-source-policy.md',
+      'https://github.com/hoops-mccann-dev/appsea/blob/main/docs/product/manual-import-source-policy.md',
       ARRAY[
         'This is an owner-attested tenant-private intake path, not approval of any third-party source.',
         'Operators must verify authority and privacy expectations for each workspace before use.'

@@ -27,7 +27,7 @@ ready.
   the start boundary.
 - Local `pnpm verify` passed (56/56 package tasks, fixture/sample generation,
   web smoke, and repository checks). GitHub Actions run
-  [`30788668850`](https://github.com/klimPaskov/appsea/actions/runs/30788668850)
+  [`30788668850`](https://github.com/hoops-mccann-dev/appsea/actions/runs/30788668850)
   passed aggregate verification, fresh PostgreSQL persistence, and fresh
   Temporal workflow gates for commit `bf1756e`.
 
