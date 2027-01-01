@@ -505,7 +505,7 @@ export async function captureLocalUi({ output = defaultOutput, persistManifest =
     const manifest = {
       generatedAt: new Date().toISOString(),
       baseUrl,
-      output,
+      output: path.relative(repositoryRoot, output).split(path.sep).join('/') || '.',
       captures,
       privateRoutes: 'Not captured: authenticated PostgreSQL/Temporal stack is required.'
     }
@@ -587,7 +587,7 @@ export async function captureAuthenticatedLocalUi({
     const manifest = {
       generatedAt: new Date().toISOString(),
       baseUrl: privateBaseUrl,
-      output,
+      output: path.relative(repositoryRoot, output).split(path.sep).join('/') || '.',
       captures,
       privateWorkspace: true
     }
