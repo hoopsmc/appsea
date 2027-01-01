@@ -24,7 +24,7 @@
 ## Remaining integration
 
 - The full `pnpm verify` and `pnpm repo:check` passed locally. Commit `bf1756e`
-  is pushed to the existing private `hoops-mccann-dev/appsea` GitHub remote, and CI
+  was pushed to `hoopsmc/appsea`, and CI
   run `30788668850` passed aggregate verification plus fresh PostgreSQL and
   Temporal gates.
 - A live production Temporal checker run and approved archive or retention
