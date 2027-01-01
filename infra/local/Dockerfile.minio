@@ -1,0 +1,21 @@
+# Build the original releases from verified source because the public images are gone.
+FROM golang:1.24-bookworm AS server-build
+WORKDIR /src
+ADD --checksum=sha256:989506993f138bc8092368adaa9e0d8e980aef0da3178e8649ff2d34d3a4a665 https://codeload.github.com/minio/minio/tar.gz/d0cada583fce88f60cb276ddfb06f5cb16820069 /tmp/server.tgz
+RUN tar -xzf /tmp/server.tgz --strip-components=1 && CGO_ENABLED=0 go build -mod=readonly -o /minio .
+
+FROM golang:1.24-bookworm AS client-build
+WORKDIR /src
+ADD --checksum=sha256:55a0dfc9d69ae2ab787287a035a209147ce1b4b520446e9cb4d7282302fe9b5e https://codeload.github.com/minio/mc/tar.gz/e929f89ceeedc48a45611382be9882db0bf1921d /tmp/client.tgz
+RUN tar -xzf /tmp/client.tgz --strip-components=1 && CGO_ENABLED=0 go build -mod=readonly -o /mc .
+
+FROM alpine:3.23 AS server
+RUN apk add --no-cache curl
+COPY --from=server-build /minio /usr/bin/minio
+COPY --from=server-build /src/LICENSE /src/CREDITS /licenses/
+ENTRYPOINT ["minio"]
+
+FROM alpine:3.23 AS client
+COPY --from=client-build /mc /usr/bin/mc
+COPY --from=client-build /src/LICENSE /src/CREDITS /licenses/
+ENTRYPOINT ["mc"]
