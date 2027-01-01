@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -146,7 +148,21 @@ def update_agents(
     return True
 
 
+def link_claude_skills() -> None:
+    link = ROOT / '.claude' / 'skills'
+    if link.is_dir() and link.samefile(SKILLS):
+        return
+    if os.path.lexists(link):
+        raise ValueError(f'Existing Claude skills path points elsewhere: {link}')
+    link.parent.mkdir(exist_ok=True)
+    if os.name == 'nt':
+        subprocess.run(['cmd.exe', '/d', '/c', 'mklink', '/J', str(link), str(SKILLS)], check=True)
+    else:
+        link.symlink_to('../.agents/skills', target_is_directory=True)
+
+
 def main() -> int:
+    link_claude_skills()
     skills = load_skills()
     agents = load_subagents()
     write_catalogs(skills, agents)

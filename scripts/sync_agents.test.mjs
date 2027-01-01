@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { readFile } from 'node:fs/promises'
+import { readFile, realpath } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -17,6 +17,7 @@ test('catalog sync preserves an intentionally empty root AGENTS.md', async () =>
 
   assert.match(stdout, /synced \d+ skills and \d+ subagents/)
   assert.equal(after, before)
+  assert.equal(await realpath(`${root}/.claude/skills`), await realpath(`${root}/.agents/skills`))
   if (before.trim() === '') {
     assert.match(stdout, /preserved empty user-owned AGENTS\.md/)
   } else {
