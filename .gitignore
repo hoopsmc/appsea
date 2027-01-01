@@ -20,3 +20,4 @@ artifacts/research/*.json
 artifacts/plans/**
 !artifacts/research/.gitkeep
 !artifacts/plans/.gitkeep
+/.claude/skills
