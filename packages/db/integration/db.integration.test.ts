@@ -546,6 +546,14 @@ describe.sequential('PostgreSQL fixture persistence lifecycle', () => {
     await Promise.all([servicePool.end(), maintenancePool.end(), migrationPool.end()])
   })
 
+  it('reads the reviewed manual import fixture through the runtime integrity checks', async () => {
+    const policy = await new PostgresSourcePolicyRepository(servicePool).readCollectible(
+      'manual-owner-import',
+      'manual-owner-import-v3'
+    )
+    expect(policy?.policy.sourceId).toBe('manual-owner-import')
+  })
+
   it('applies an exact migration history and repairs a populated version-one upgrade', () => {
     expect(upgradeBackfillCounts).toEqual({
       opportunity_links: '2',

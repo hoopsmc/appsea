@@ -574,7 +574,9 @@ async function runPrivateWorkspaceSmoke() {
   })
   const workflowId = importStart.payload?.data?.workflowId
   if (typeof workflowId !== 'string')
-    throw new Error('owner import did not return a workflow identifier')
+    throw new Error(
+      `owner import returned HTTP ${importStart.response.status} without a workflow identifier`
+    )
   const workflow = await waitForJsonResponse(
     `/api/workspaces/${workspaceId}/research/production/workflow/${workflowId}`,
     { headers: privateHeaders },
