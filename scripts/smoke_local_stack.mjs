@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
@@ -838,9 +839,34 @@ async function runPrivateWorkspaceSmoke() {
 }
 
 async function main() {
+  // Never apply smoke fixtures to the developer's persistent stack.
+  process.env.COMPOSE_PROJECT_NAME = `appsea-smoke-${randomUUID()}`
+  const compose = ['compose', '-f', composeFile]
+  await run('docker', [...compose, 'build', 'minio', 'minio-init'])
   const localStack = startLocalStack()
   try {
     await waitForLocalWeb(localStack.child)
+    const fixture = await readFile(
+      new URL('../packages/db/integration/manual-policy.sql', import.meta.url),
+      'utf8'
+    )
+    await run('docker', [
+      ...compose,
+      'exec',
+      '-T',
+      'postgres',
+      'psql',
+      '-U',
+      'appsea_migrator',
+      '-d',
+      'appsea',
+      '-v',
+      'ON_ERROR_STOP=1',
+      '-c',
+      'SET ROLE appsea_owner',
+      '-c',
+      fixture
+    ])
     const live = await waitForResponse('/api/health/live', (response) => response.status === 200)
     const ready = await waitForResponse('/api/health/ready', (response) => response.status === 200)
     const leaderboard = await waitForResponse(
@@ -873,11 +899,9 @@ async function main() {
     throw error
   } finally {
     await terminate(localStack.child)
-    await run('docker', ['compose', '-f', composeFile, 'down', '--remove-orphans']).catch(
-      (error) => {
-        console.error(`local dependency cleanup failed: ${sanitize(error.message)}`)
-      }
-    )
+    await run('docker', [...compose, 'down', '--volumes', '--remove-orphans']).catch((error) => {
+      console.error(`local dependency cleanup failed: ${sanitize(error.message)}`)
+    })
   }
 }
 
