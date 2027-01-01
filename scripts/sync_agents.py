@@ -124,19 +124,16 @@ def replace_block(text: str, name: str, replacement: str) -> str:
     end = f'<!-- END GENERATED {name} -->'
     pattern = re.compile(re.escape(start) + r'.*?' + re.escape(end), flags=re.S)
     if not pattern.search(text):
-        raise ValueError(f'AGENTS.md missing generated block {name}')
+        raise ValueError(f'agent-handbook.md missing generated block {name}')
     return pattern.sub(f'{start}\n{replacement}\n{end}', text)
 
 
 def update_agents(
     skills: list[tuple[str, str, str]], agents: list[tuple[str, str, str, str]]
 ) -> bool:
-    path = ROOT / 'AGENTS.md'
+    path = ROOT / 'docs' / 'agent-handbook.md'
     text = path.read_text(encoding='utf-8')
-    # A repository owner may intentionally keep the root guidance file empty
-    # and rely on scoped guidance plus the generated catalogs. Preserve that
-    # explicit local choice while still refreshing docs/generated above.
-    if not text.strip():
+    if not (ROOT / 'AGENTS.md').read_text(encoding='utf-8').strip():
         return False
     skill_lines = '\n'.join(f'- `{name}`: {description}' for name, description, _ in skills)
     agent_lines = '\n'.join(
